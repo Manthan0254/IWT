@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Animation Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5ff;
+            color: #222;
+        }
+
+        /* Navigation */
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            animation: slideDown 1s ease;
+        }
+
+        nav {
+            background: #1e40af;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #facc15;
+        }
+
+        /* Hero section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(120deg, #dbeafe, #c7d2fe);
+            animation: fadeIn 1.5s ease;
+        }
+
+        .hero h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            margin-bottom: 25px;
+        }
+
+        /* Animated button */
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s,
+                        box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+            transform: scale(1.1);
+            box-shadow: 0 8px 18px #64748b;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Cards section */
+        .container {
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        .container h2 {
+            margin-bottom: 30px;
+            color: #172554;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .card {
+            width: 280px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px #cbd5e1;
+            transition: transform 0.4s, box-shadow 0.4s;
+            animation: popUp 1s ease both;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) rotate(2deg);
+            box-shadow: 0 12px 25px #94a3b8;
+        }
+
+        /* Image transforms */
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.5s;
+        }
+
+        .card img:hover {
+            transform: scale(1.08) rotate(-2deg);
+        }
+
+        .card h3 {
+            margin: 15px 0 10px;
+            color: #1d4ed8;
+        }
+
+        .card p {
+            line-height: 1.5;
+        }
+
+        /* Floating animation */
+        .floating {
+            font-size: 45px;
+            margin: 30px;
+            display: inline-block;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        /* Animated information box */
+        .info {
+            background: #dbeafe;
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 700px;
+            border-radius: 12px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        /* KEYFRAME ANIMATIONS */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes popUp {
+            from {
+                transform: translateY(40px) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.03);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .hero h2 {
+                font-size: 26px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+
+        /* Respect reduced-motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Manthan's Creative Website</h1>
+        <p>Learning CSS Transforms, Transitions & Animations</p>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <main>
+        <section class="hero" id="home">
+            <h2>Welcome to My Animation Website</h2>
+            <p>Explore beautiful effects created using CSS.</p>
+            <a href="#features" class="btn">Explore Features</a>
+        </section>
+
+        <section class="container" id="features">
+            <h2>CSS Animation Features</h2>
+
+            <div class="cards">
+
+                <article class="card">
+                    <img
+                        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600"
+                        alt="Laptop displaying a programming workspace">
+                    <h3>CSS Transforms</h3>
+                    <p>
+                        Move, rotate, scale and change the position
+                        of elements using CSS transforms.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <img
+                        src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600"
+                        alt="Team collaborating around a computer">
+                    <h3>CSS Transitions</h3>
+                    <p>
+                        Create smooth visual changes when users
+                        hover over buttons, images and cards.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <img
+                        src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600"
+                        alt="Electronic circuit board and computer components">
+                    <h3>Keyframe Animations</h3>
+                    <p>
+                        Animate elements continuously using
+                        custom CSS keyframes.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="container" id="about">
+            <h2>More Animation Effects</h2>
+
+            <div class="floating" aria-hidden="true">🚀</div>
+
+            <div class="info">
+                <h3>Welcome, Manthan!</h3>
+                <p>
+                    I am a first-year Computer Science Engineering
+                    student learning modern web development.
+                    CSS animations make websites more attractive
+                    and interactive.
+                </p>
+            </div>
+
+            <a href="#home" class="btn">Back to Top</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Manthan | CSS Animation Practical</p>
+    </footer>
+
+</body>
+</html>
+

@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Profile - Manthan</title>
+
+    <style>
+
+        /* 1. Element Selector */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+        }
+
+        /* 2. Class Selector */
+        .profile-card {
+            background-color: white;
+            width: 80%;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #cccccc;
+        }
+
+        .profile-card p {
+            font-size: 16px;
+        }
+
+        .highlight {
+            color: #1565c0;
+            font-weight: bold;
+        }
+
+        /* 3. ID Selector */
+        #student-name {
+            color: #123c69;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        /* 4. Attribute Selector */
+        input[type="email"] {
+            border: 2px solid #123c69;
+            padding: 10px;
+            border-radius: 5px;
+            width: 90%;
+        }
+
+        /* 5. Combined Selector */
+        h2, h3 {
+            color: #1565c0;
+        }
+
+        /* Specificity Demonstration */
+        p {
+            color: gray;
+        }
+
+        .special {
+            color: green;
+        }
+
+        #important {
+            color: red;
+        }
+
+        /* Attribute Selector for Button */
+        button[type="submit"] {
+            background-color: #123c69;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1565c0;
+        }
+
+        header {
+            background-color: #123c69;
+            padding: 20px;
+        }
+
+        footer {
+            background-color: #092c4c;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Student Profile Webpage</h1>
+        <p style="color:white; text-align:center;">
+            Welcome to My Profile
+        </p>
+    </header>
+
+    <!-- Student Profile -->
+    <main>
+
+        <section class="profile-card">
+
+            <h2 id="student-name">Manthan</h2>
+
+            <p>
+                <strong>Course:</strong>
+                Computer Science Engineering
+            </p>
+
+            <p>
+                <strong>Year:</strong> First Year
+            </p>
+
+            <p>
+                <strong>University:</strong>
+                Chitkara University
+            </p>
+
+            <p>
+                <strong>Location:</strong> Punjab, India
+            </p>
+
+            <p class="highlight">
+                Interested in Coding and Software Development.
+            </p>
+
+            <h3>My Subjects</h3>
+
+            <ul>
+                <li>Internet and Web Technology (IWT)</li>
+                <li>Structured Programming Concepts (SPC)</li>
+                <li>Computer Fundamentals</li>
+                <li>Mathematics</li>
+            </ul>
+
+            <h3>Specificity Example</h3>
+
+            <p>This paragraph uses the element selector.</p>
+
+            <p class="special">
+                This paragraph uses the class selector.
+            </p>
+
+            <p id="important" class="special">
+                This paragraph uses the ID selector.
+            </p>
+
+            <h3>Contact Information</h3>
+
+            <form>
+                <label for="email">Email Address:</label><br><br>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required>
+
+                <br><br>
+
+                <button type="submit">Submit</button>
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Copyright &copy; 2026 Student Profile</p>
+    </footer>
+
+</body>
+</html>

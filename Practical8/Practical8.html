@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>College Student Portal</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f2f5fa;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        /* Skip Navigation */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            background: black;
+            color: white;
+            padding: 10px;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+            top: 10px;
+            z-index: 10;
+        }
+
+        /* Header */
+        header {
+            background: #123c69;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Navigation */
+        nav {
+            background: #092c4c;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 12px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Keyboard Focus */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid orange;
+            outline-offset: 3px;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Form Styling */
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #555;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #123c69;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #092c4c;
+        }
+
+        /* Footer */
+        footer {
+            background: #092c4c;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Skip Navigation Link -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- Header Section -->
+    <header>
+        <h1>Chitkara University</h1>
+        <p>College Student Information Portal</p>
+    </header>
+
+    <!-- Navigation Section -->
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#registration">Registration</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+
+        <!-- Home Section -->
+        <section id="home">
+
+            <h2>Welcome to Student Portal</h2>
+
+            <p>
+                Welcome to our college student portal.
+                Explore academic information, courses
+                and student registration facilities.
+            </p>
+
+            <img
+                src="college.svg"
+                alt="College campus building with academic facilities"
+                width="600"
+                height="300">
+
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+
+            <h2>About Student</h2>
+
+            <p><strong>Name:</strong> Manthan</p>
+
+            <p>
+                <strong>Branch:</strong>
+                Computer Science Engineering
+            </p>
+
+            <p><strong>Year:</strong> First Year</p>
+
+            <p>
+                <strong>University:</strong>
+                Chitkara University
+            </p>
+
+            <p><strong>Location:</strong> Punjab, India</p>
+
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses">
+
+            <h2>Available Subjects</h2>
+
+            <ul>
+                <li>Internet and Web Technology (IWT)</li>
+
+                <li>
+                    Structured Programming Concepts (SPC)
+                </li>
+
+                <li>Computer Fundamentals</li>
+
+                <li>Mathematics</li>
+            </ul>
+
+        </section>
+
+        <!-- Registration Section -->
+        <section id="registration">
+
+            <h2>Student Registration Form</h2>
+
+            <form action="#" method="post">
+
+                <label for="student-name">
+                    Full Name:
+                </label>
+
+                <input
+                    type="text"
+                    id="student-name"
+                    name="student-name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required>
+
+                <label for="email">
+                    Email Address:
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required>
+
+                <label for="age">
+                    Age:
+                </label>
+
+                <input
+                    type="number"
+                    id="age"
+                    name="age"
+                    min="16"
+                    max="60"
+                    required>
+
+                <label for="department">
+                    Select Department:
+                </label>
+
+                <select
+                    id="department"
+                    name="department"
+                    required>
+
+                    <option value="">
+                        Choose Department
+                    </option>
+
+                    <option value="cse">
+                        Computer Science Engineering
+                    </option>
+
+                    <option value="it">
+                        Information Technology
+                    </option>
+
+                    <option value="ece">
+                        Electronics Engineering
+                    </option>
+
+                </select>
+
+                <label for="message">
+                    Additional Information:
+                </label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    placeholder="Enter your message">
+                </textarea>
+
+                <button type="submit">
+                    Submit Registration
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+
+        <p>
+            &copy; 2026 Chitkara University
+        </p>
+
+        <p>
+            College Student Information Portal
+        </p>
+
+    </footer>
+
+</body>
+</html>

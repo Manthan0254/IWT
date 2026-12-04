@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Menu Website</title>
+
+    <style>
+
+        /* Universal Selector */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Body Styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: #e65100;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: orange;
+        }
+
+        /* Main Heading */
+        .heading {
+            text-align: center;
+            margin: 30px 0;
+            color: #e65100;
+        }
+
+        /* Flexbox Container */
+        .menu-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 20px;
+        }
+
+        /* Food Card */
+        .food-card {
+            background-color: white;
+            width: 280px;
+            flex: 1 1 250px;
+            max-width: 320px;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px #cccccc;
+        }
+
+        /* Food Image */
+        .food-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Food Name */
+        .food-card h3 {
+            color: #e65100;
+            font-size: 22px;
+        }
+
+        /* Food Description */
+        .food-card p {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Price */
+        .price {
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Button */
+        button {
+            background-color: #e65100;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #bf360c;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+
+            .menu-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .food-card {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Manthan's Food Corner</h1>
+        <p>Delicious Food at Affordable Prices</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#menu">Food Menu</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="home">
+
+        <h2 class="heading" id="menu">
+            Our Special Food Menu
+        </h2>
+
+        <!-- Flexbox Food Container -->
+        <section class="menu-container"
+                 aria-label="Available food items">
+
+            <!-- Food Item 1 -->
+            <article class="food-card">
+
+                <img
+                    src="https://placehold.co/300x180/e65100/ffffff?text=Pizza"
+                    alt="Delicious cheese pizza">
+
+                <h3>Cheese Pizza</h3>
+
+                <p>
+                    Fresh and delicious pizza
+                    with extra cheese.
+                </p>
+
+                <div class="price">₹199</div>
+
+                <button type="button">Order Now</button>
+
+            </article>
+
+            <!-- Food Item 2 -->
+            <article class="food-card">
+
+                <img
+                    src="https://placehold.co/300x180/ff9800/ffffff?text=Burger"
+                    alt="Fresh vegetable burger">
+
+                <h3>Veg Burger</h3>
+
+                <p>
+                    Crispy burger with fresh
+                    vegetables and sauces.
+                </p>
+
+                <div class="price">₹99</div>
+
+                <button type="button">Order Now</button>
+
+            </article>
+
+            <!-- Food Item 3 -->
+            <article class="food-card">
+
+                <img
+                    src="https://placehold.co/300x180/8d6e63/ffffff?text=Pasta"
+                    alt="Creamy white sauce pasta">
+
+                <h3>White Sauce Pasta</h3>
+
+                <p>
+                    Creamy pasta prepared
+                    with delicious white sauce.
+                </p>
+
+                <div class="price">₹149</div>
+
+                <button type="button">Order Now</button>
+
+            </article>
+
+            <!-- Food Item 4 -->
+            <article class="food-card">
+
+                <img
+                    src="https://placehold.co/300x180/4caf50/ffffff?text=Sandwich"
+                    alt="Fresh vegetable sandwich">
+
+                <h3>Veg Sandwich</h3>
+
+                <p>
+                    Healthy sandwich filled
+                    with fresh vegetables.
+                </p>
+
+                <div class="price">₹79</div>
+
+                <button type="button">Order Now</button>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- Contact -->
+    <footer id="contact">
+        <p>Contact: foodcorner@example.com</p>
+        <p>&copy; 2026 Manthan's Food Corner</p>
+    </footer>
+
+</body>
+</html>

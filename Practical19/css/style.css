@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+.container { width: min(1100px, 90%); margin: auto; }
+.header, .footer { background: #123c69; color: #fff; text-align: center; padding: 24px; }
+.navbar { background: #092c4c; }
+.nav-container { display: flex; gap: 20px; }
+.nav-container a { color: #fff; text-decoration: none; padding: 14px; }
+.hero { background: #eaf2ff; text-align: center; padding: 60px 20px; }
+.btn { display: inline-block; background: #123c69; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 6px; }
+.section { padding: 50px 0; }
+.section-title { text-align: center; }
+.event-grid, .gallery-grid { display: grid; gap: 20px; }
+.event-grid { grid-template-columns: repeat(3, 1fr); }
+.gallery-grid { grid-template-columns: repeat(3, 1fr); }
+.event-card { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
+.event-card img, .gallery-grid img { width: 100%; height: auto; }
+.card-content { padding: 16px; }
+.registration-form { max-width: 600px; margin: auto; }
+.registration-form input, .registration-form select, .registration-form button { width: 100%; margin: 8px 0 16px; padding: 12px; }
+@media (max-width: 800px) {
+  .event-grid, .gallery-grid { grid-template-columns: 1fr; }
+  .nav-container { flex-direction: column; }
+}

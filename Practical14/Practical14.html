@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Webpage</title>
+
+    <style>
+
+        /* Universal Selector */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Body Styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f4f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: #123c69;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        /* Pseudo-element ::after */
+        header h1::after {
+            content: " ★";
+            color: yellow;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #092c4c;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        /* Pseudo-class :hover */
+        nav a:hover {
+            color: yellow;
+            text-decoration: underline;
+        }
+
+        /* Pseudo-class :focus */
+        nav a:focus {
+            outline: 3px solid orange;
+        }
+
+        /* Main Section */
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        /* Profile Card */
+        .card {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #cccccc;
+        }
+
+        /* Pseudo-element ::before */
+        .card h2::before {
+            content: "➤ ";
+            color: #1565c0;
+        }
+
+        /* Pseudo-class :first-child */
+        .subjects li:first-child {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* Pseudo-class :last-child */
+        .subjects li:last-child {
+            color: #e65100;
+        }
+
+        /* Pseudo-class :nth-child */
+        .subjects li:nth-child(2) {
+            color: #1565c0;
+        }
+
+        /* Button */
+        button {
+            background-color: #123c69;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Pseudo-class :hover */
+        button:hover {
+            background-color: #e65100;
+            transform: scale(1.05);
+        }
+
+        /* Pseudo-class :active */
+        button:active {
+            background-color: green;
+        }
+
+        /* Pseudo-element ::after */
+        .highlight::after {
+            content: " ✔";
+            color: green;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #092c4c;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .container {
+                width: 95%;
+                padding: 10px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Student Profile Webpage</h1>
+        <p>Welcome to My College Profile</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#subjects">Subjects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" id="home">
+
+        <!-- About Section -->
+        <section class="card" id="about">
+
+            <h2>About Me</h2>
+
+            <p><strong>Name:</strong> Manthan</p>
+
+            <p>
+                <strong>Branch:</strong>
+                Computer Science Engineering
+            </p>
+
+            <p><strong>Year:</strong> First Year</p>
+
+            <p>
+                <strong>University:</strong>
+                Chitkara University
+            </p>
+
+            <p class="highlight">
+                Interested in Coding and Software Development
+            </p>
+
+        </section>
+
+        <!-- Subjects Section -->
+        <section class="card" id="subjects">
+
+            <h2>My Subjects</h2>
+
+            <ul class="subjects">
+                <li>Internet and Web Technology (IWT)</li>
+                <li>Structured Programming Concepts (SPC)</li>
+                <li>Computer Fundamentals</li>
+                <li>Mathematics</li>
+            </ul>
+
+        </section>
+
+        <!-- Button Section -->
+        <section class="card">
+
+            <h2>Explore My Profile</h2>
+
+            <p>
+                This button demonstrates
+                CSS hover and active effects.
+            </p>
+
+            <button type="button">
+                View Profile
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>&copy; 2026 Student Profile Webpage</p>
+    </footer>
+
+</body>
+</html>

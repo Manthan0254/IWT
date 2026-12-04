@@ -1,0 +1,1119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="CampusConnect - Modern college student portal for courses, attendance, assignments and student services.">
+<meta name="keywords" content="student portal, college dashboard, attendance, courses, assignments">
+<meta name="author" content="Manthan">
+
+<title>CampusConnect | Student Portal</title>
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3135/3135755.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #8265ff;
+    --secondary: #21d4fd;
+    --dark: #11152f;
+    --sidebar: #171b3a;
+    --text: #242a48;
+    --muted: #8990aa;
+    --bg: #f4f3ff;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    padding: 28px 19px;
+    background: linear-gradient(180deg, #171b3a, #25205b, #171b3a);
+    color: white;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    padding: 5px 10px 35px;
+    color: white;
+}
+
+.logo span {
+    color: #a997ff;
+}
+
+.menu-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #8589ae;
+    padding: 15px 12px 10px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px;
+    margin-bottom: 7px;
+    text-decoration: none;
+    color: #c6c9e0;
+    border-radius: 11px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    color: white;
+    background: linear-gradient(100deg, #7659f5, #a06cff);
+    box-shadow: 0 5px 20px #8265ff55;
+    transform: translateX(5px);
+}
+
+.sidebar a span {
+    font-size: 18px;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 255px;
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+
+.topbar {
+    background: #ffffffd9;
+    backdrop-filter: blur(18px);
+    padding: 17px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid #e8e6f5;
+}
+
+.topbar h2 {
+    font-size: 19px;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #8565ff, #20c9ed);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    box-shadow: 0 5px 15px #8265ff55;
+}
+
+/* PAGE CONTENT */
+
+.content {
+    padding: 30px 35px;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 42px;
+    border-radius: 23px;
+    color: white;
+    background: linear-gradient(115deg, #4534b7, #7754ef, #bd63ed);
+    background-size: 200% 200%;
+    animation: gradientMove 8s ease infinite;
+    box-shadow: 0 12px 35px #7558ed40;
+    margin-bottom: 28px;
+}
+
+.hero::after {
+    content: "✦";
+    position: absolute;
+    font-size: 200px;
+    right: 8%;
+    top: -45px;
+    color: #ffffff20;
+    animation: rotate 18s linear infinite;
+}
+
+.hero h1 {
+    font-size: clamp(24px, 4vw, 35px);
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero p {
+    color: #e8e1ff;
+    font-size: 13px;
+    line-height: 1.9;
+    position: relative;
+    z-index: 1;
+}
+
+.hero button {
+    position: relative;
+    z-index: 1;
+    margin-top: 22px;
+    padding: 12px 22px;
+    background: white;
+    border: none;
+    color: #6143d5;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.hero button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 8px 20px #00000030;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #eeecfa;
+    border-radius: 17px;
+    padding: 22px;
+    transition: .35s;
+    box-shadow: 0 5px 20px #33305c09;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px #8265ff25;
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    background: #eeeaff;
+}
+
+.stat-card:nth-child(2) .stat-icon {
+    background: #ddf8ff;
+}
+
+.stat-card:nth-child(3) .stat-icon {
+    background: #fff0df;
+}
+
+.stat-card:nth-child(4) .stat-icon {
+    background: #e1faef;
+}
+
+.stat-card h2 {
+    margin-top: 13px;
+    font-size: 27px;
+    color: #6049d6;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* SECTION */
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 25px #39345c0a;
+    scroll-margin-top: 95px;
+    border: 1px solid #efedfa;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 10px;
+}
+
+.section-title h2 {
+    font-size: 18px;
+}
+
+.section-title span {
+    color: #8265ff;
+    font-size: 12px;
+}
+
+/* COURSE CARDS */
+
+.courses {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.course {
+    border: 1px solid #eeecfa;
+    border-radius: 15px;
+    padding: 20px;
+    transition: .35s;
+}
+
+.course:hover {
+    transform: translateY(-6px);
+    border-color: #aa99ff;
+    box-shadow: 0 10px 25px #8265ff18;
+}
+
+.course-icon {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    border-radius: 12px;
+    background: #eeeaff;
+    margin-bottom: 14px;
+}
+
+.course h3 {
+    font-size: 15px;
+}
+
+.course p {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 7px 0 15px;
+}
+
+.course a {
+    color: #7558ed;
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* PROGRESS */
+
+.progress-row {
+    margin-bottom: 20px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.progress-info span:last-child {
+    color: #7558ed;
+    font-weight: 700;
+}
+
+.progress-bar {
+    height: 9px;
+    border-radius: 20px;
+    background: #eeecf7;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #7253ed, #20c9ed);
+    transition: width 1.5s ease;
+}
+
+/* TABLE */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 480px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #efedf6;
+    font-size: 12px;
+}
+
+th {
+    color: #858ba3;
+    background: #f9f8ff;
+}
+
+.badge {
+    background: #e1faee;
+    color: #168c5c;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+.pending {
+    background: #fff0d9;
+    color: #b77820;
+}
+
+/* FORMS */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+    padding: 12px;
+    border: 1px solid #e3e1ef;
+    border-radius: 9px;
+    outline: none;
+    background: #fafaff;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: #8265ff;
+    box-shadow: 0 0 0 4px #8265ff18;
+    background: white;
+}
+
+.field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+/* BUTTONS */
+
+.btn {
+    padding: 12px 21px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    background: linear-gradient(100deg, #7052e9, #a16af5);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px #8265ff35;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px #8265ff55;
+}
+
+/* FEEDBACK */
+
+.feedback-message {
+    display: none;
+    padding: 13px;
+    margin-top: 17px;
+    background: #e5faef;
+    color: #168c5c;
+    border-radius: 9px;
+    font-size: 12px;
+    animation: appear .4s ease;
+}
+
+/* REVEAL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #858ba3;
+    font-size: 11px;
+}
+
+/* ANIMATIONS */
+
+@keyframes gradientMove {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1050px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        padding: 14px;
+    }
+
+    .logo {
+        padding: 5px 10px 12px;
+    }
+
+    .menu-title {
+        display: none;
+    }
+
+    .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+    }
+
+    .sidebar a {
+        white-space: nowrap;
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .topbar {
+        position: static;
+        padding: 15px;
+    }
+
+    .content {
+        padding: 17px;
+    }
+
+    .hero {
+        padding: 28px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .courses {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .section {
+        padding: 18px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">✦ Campus<span>Connect</span></div>
+
+    <nav aria-label="Main navigation">
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a href="#dashboard" class="active"><span>⌂</span> Dashboard</a>
+        <a href="#courses"><span>▣</span> My Courses</a>
+        <a href="#attendance"><span>◷</span> Attendance</a>
+        <a href="#assignments"><span>▤</span> Assignments</a>
+
+        <div class="menu-title">STUDENT SERVICES</div>
+
+        <a href="#registration"><span>♙</span> Registration</a>
+        <a href="#feedback"><span>✉</span> Feedback</a>
+        <a href="#contact"><span>☎</span> Contact Support</a>
+
+    </nav>
+
+</aside>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div>
+            <h2>Student Dashboard</h2>
+            <p>Your academic space, all in one place.</p>
+        </div>
+
+        <div class="profile">
+            <div class="avatar">M</div>
+            <div>
+                <strong>Manthan</strong>
+                <p>Computer Science Engineering</p>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="content">
+
+        <!-- HERO -->
+
+        <section class="hero" id="dashboard">
+
+            <h1>Hey Manthan, Welcome Back! 👋</h1>
+
+            <p>
+                Every day is a new opportunity to learn,
+                grow and achieve something amazing.
+                Keep moving towards your goals!
+            </p>
+
+            <button onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">
+                Explore My Courses →
+            </button>
+
+        </section>
+
+        <!-- STATS -->
+
+        <section class="stats">
+
+            <article class="stat-card reveal">
+                <div class="stat-icon">📚</div>
+                <h2>04</h2>
+                <p>Enrolled Courses</p>
+            </article>
+
+            <article class="stat-card reveal">
+                <div class="stat-icon">📊</div>
+                <h2>85%</h2>
+                <p>Attendance</p>
+            </article>
+
+            <article class="stat-card reveal">
+                <div class="stat-icon">📝</div>
+                <h2>03</h2>
+                <p>Pending Assignments</p>
+            </article>
+
+            <article class="stat-card reveal">
+                <div class="stat-icon">🏆</div>
+                <h2>8.5</h2>
+                <p>Sample CGPA</p>
+            </article>
+
+        </section>
+
+        <!-- COURSES -->
+
+        <section class="section reveal" id="courses">
+
+            <div class="section-title">
+                <h2>📚 My Learning Space</h2>
+                <span>View all courses →</span>
+            </div>
+
+            <div class="courses">
+
+                <article class="course">
+                    <div class="course-icon">💻</div>
+                    <h3>Internet & Web Technology</h3>
+                    <p>HTML, CSS, JavaScript and web design.</p>
+                    <a href="#attendance">View Course →</a>
+                </article>
+
+                <article class="course">
+                    <div class="course-icon">🐍</div>
+                    <h3>Python Programming</h3>
+                    <p>Programming fundamentals and logic.</p>
+                    <a href="#attendance">View Course →</a>
+                </article>
+
+                <article class="course">
+                    <div class="course-icon">📐</div>
+                    <h3>Engineering Mathematics</h3>
+                    <p>Mathematics and problem solving.</p>
+                    <a href="#attendance">View Course →</a>
+                </article>
+
+                <article class="course">
+                    <div class="course-icon">🖥️</div>
+                    <h3>Computer Fundamentals</h3>
+                    <p>Learn computer systems and concepts.</p>
+                    <a href="#attendance">View Course →</a>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ATTENDANCE -->
+
+        <section class="section reveal" id="attendance">
+
+            <div class="section-title">
+                <h2>📊 Attendance Overview</h2>
+                <span>Academic progress</span>
+            </div>
+
+            <div class="progress-row">
+                <div class="progress-info">
+                    <span>Internet & Web Technology</span>
+                    <span>90%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" data-progress="90"></div>
+                </div>
+            </div>
+
+            <div class="progress-row">
+                <div class="progress-info">
+                    <span>Python Programming</span>
+                    <span>85%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" data-progress="85"></div>
+                </div>
+            </div>
+
+            <div class="progress-row">
+                <div class="progress-info">
+                    <span>Engineering Mathematics</span>
+                    <span>80%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" data-progress="80"></div>
+                </div>
+            </div>
+
+            <div class="progress-row">
+                <div class="progress-info">
+                    <span>Computer Fundamentals</span>
+                    <span>88%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" data-progress="88"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ASSIGNMENTS -->
+
+        <section class="section reveal" id="assignments">
+
+            <div class="section-title">
+                <h2>📝 Recent Assignments</h2>
+                <span>Stay updated</span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Assignment</th>
+                            <th>Subject</th>
+                            <th>Deadline</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>HTML Practical</td>
+                            <td>IWT</td>
+                            <td>10 Dec 2026</td>
+                            <td><span class="badge pending">Pending</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>SPC Project</td>
+                            <td></td>
+                            <td>15 Dec 2026</td>
+                            <td><span class="badge pending">Pending</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Maths Worksheet</td>
+                            <td>Mathematics</td>
+                            <td>18 Dec 2026</td>
+                            <td><span class="badge">Submitted</span></td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- REGISTRATION -->
+
+        <section class="section reveal" id="registration">
+
+            <div class="section-title">
+                <h2>📋 Student Registration</h2>
+                <span>Student services</span>
+            </div>
+
+            <form id="registrationForm">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="studentName">Full Name</label>
+                        <input id="studentName" type="text"
+                        placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="rollNumber">Roll Number</label>
+                        <input id="rollNumber" type="text"
+                        placeholder="Enter roll number" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="studentEmail">Email Address</label>
+                        <input id="studentEmail" type="email"
+                        placeholder="Enter email address" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="department">Department</label>
+                        <select id="department" required>
+                            <option value="">Select department</option>
+                            <option>Computer Science Engineering</option>
+                            <option>Information Technology</option>
+                            <option>Mechanical Engineering</option>
+                            <option>Electrical Engineering</option>
+                        </select>
+                    </div>
+
+                    <div class="field full">
+                        <label for="extraInfo">Additional Information</label>
+                        <textarea id="extraInfo"
+                        placeholder="Write your message..."></textarea>
+                    </div>
+
+                    <div class="full">
+                        <button class="btn" type="submit">
+                            Submit Registration →
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+            <div class="feedback-message" id="registrationMessage"
+            role="status" aria-live="polite"></div>
+
+        </section>
+
+        <!-- FEEDBACK -->
+
+        <section class="section reveal" id="feedback">
+
+            <div class="section-title">
+                <h2>💬 Student Feedback</h2>
+                <span>Your opinion matters</span>
+            </div>
+
+            <form id="feedbackForm">
+
+                <div class="field">
+                    <label for="rating">Rate Your Experience</label>
+                    <select id="rating" required>
+                        <option value="">Choose your rating</option>
+                        <option>Excellent - 5 Stars</option>
+                        <option>Very Good - 4 Stars</option>
+                        <option>Good - 3 Stars</option>
+                        <option>Average - 2 Stars</option>
+                        <option>Poor - 1 Star</option>
+                    </select>
+                </div>
+
+                <br>
+
+                <div class="field">
+                    <label for="feedbackText">Write Your Feedback</label>
+                    <textarea id="feedbackText"
+                    placeholder="Tell us what you think..."
+                    required></textarea>
+                </div>
+
+                <br>
+
+                <button class="btn" type="submit">
+                    Send Feedback ✨
+                </button>
+
+            </form>
+
+            <div class="feedback-message" id="feedbackMessage"
+            role="status" aria-live="polite"></div>
+
+        </section>
+
+        <!-- CONTACT -->
+
+        <section class="section reveal" id="contact">
+
+            <div class="section-title">
+                <h2>☎ Contact Support</h2>
+            </div>
+
+            <p style="font-size:13px;line-height:2;color:#8990aa">
+                Chitkara University<br>
+                Punjab, India<br>
+                Email: admissions@chitkara.edu.in
+            </p>
+
+            <br>
+
+            <a href="mailto:admissions@chitkara.edu.in">
+                <button class="btn">Contact University →</button>
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 CampusConnect | Designed by Manthan
+        <br>
+        Chitkara University | IWT Practical
+    </footer>
+
+</div>
+
+<script>
+
+// SCROLL REVEAL
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, {threshold: 0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+
+// ATTENDANCE ANIMATION
+
+const progressObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+
+            const value = entry.target.dataset.progress;
+
+            entry.target.style.width = value + "%";
+
+            progressObserver.unobserve(entry.target);
+        }
+
+    });
+
+}, {threshold: 0.3});
+
+document.querySelectorAll(".progress-fill").forEach(bar => {
+    progressObserver.observe(bar);
+});
+
+
+// REGISTRATION FORM
+
+document.getElementById("registrationForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("studentName").value;
+
+    const message = document.getElementById("registrationMessage");
+
+    message.style.display = "block";
+    message.textContent =
+        "✓ Registration submitted successfully! Welcome, " + name + ".";
+
+    this.reset();
+
+});
+
+
+// FEEDBACK FORM
+
+document.getElementById("feedbackForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const message = document.getElementById("feedbackMessage");
+
+    message.style.display = "block";
+
+    message.textContent =
+        "✓ Thank you! Your feedback has been submitted successfully.";
+
+    this.reset();
+
+});
+
+
+// ACTIVE NAVIGATION
+
+document.querySelectorAll(".sidebar a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        document.querySelectorAll(".sidebar a").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

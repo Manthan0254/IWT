@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manthan - Student Registration Form</title>
+</head>
+<body>
+
+    <h2>Student Registration Form</h2>
+
+    <form action="#" method="post">
+
+        <label>Full Name:</label><br>
+        <input type="text" name="fullname"
+               value="Manthan"
+               minlength="3" maxlength="30"
+               pattern="[A-Za-z ]+" required>
+        <br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email"
+               value="manthan0254.becse26@chitkara.edu.in"
+               required>
+        <br><br>
+
+        <label>Roll Number:</label><br>
+        <input type="text" name="rollno"
+               value="2610990254"
+               pattern="[0-9]{10}"
+               maxlength="10" required>
+        <br><br>
+
+        <label>University Name:</label><br>
+        <input type="text" name="university"
+               value="Chitkara University" readonly>
+        <br><br>
+
+        <label>Field:</label><br>
+        <input type="text" name="field"
+               value="Engineering and Technology" readonly>
+        <br><br>
+
+        <label>Subject:</label><br>
+        <input type="text" name="subject"
+               value="IWT" readonly>
+        <br><br>
+
+        <label>Age:</label><br>
+        <input type="number" name="age"
+               value="19"
+               min="16" max="60" required>
+        <br><br>
+
+        <label>Address:</label><br>
+        <textarea name="address"
+                  minlength="5"
+                  maxlength="200"
+                  required>Aadalat Bazar, Patiala</textarea>
+        <br><br>
+
+        <label>
+            <input type="checkbox" required>
+            I agree to the terms and conditions.
+        </label>
+        <br><br>
+
+        <button type="submit">Register</button>
+        <button type="reset">Reset</button>
+
+    </form>
+
+</body>
+</html>
